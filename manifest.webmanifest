@@ -1,0 +1,11 @@
+{
+  "name": "صلاتي والطقس",
+  "short_name": "صلاتي",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#102a35",
+  "theme_color": "#102a35",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
