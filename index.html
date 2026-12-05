@@ -2,42 +2,28 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111315"><meta name="description" content="صلاتي والطقس والأخبار المحلية والعالمية">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<title>صلاتي والطقس</title>
+<meta name="theme-color" content="#111315"><meta name="description" content="SALATI CONTROL - الصلاة والطقس والأخبار">
+<link rel="stylesheet" href="/style.css">
+<title>SALATI CONTROL</title>
 </head>
 <body>
 <header class="top">
-  <div><div><div class="brand"><span class="brand-mark">◈</span> مركز صلاتي</div><div class="brand-sub">PRAYER & WEATHER CONTROL</div><div id="place" class="muted">● لم يتم تحديد الموقع بعد</div></div></div>
-  <button id="locate" class="small">⌖ تحديد الموقع</button>
+  <div><div class="brand">مركز صلاتي</div><div class="brand-sub">SALATI CONTROL / PRAYER & WEATHER</div><div id="place" class="muted">● بانتظار إذن الموقع</div></div>
+  <div class="toolbar">
+    <button id="locate" class="small">⌖ تحديد الموقع</button>
+    <select id="language" class="small" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+  </div>
 </header>
 <main>
-<section class="hero panel"><div class="panel-kicker">SYSTEM / LIVE MONITOR</div>
-  <div><div id="today" class="muted"></div><div id="clock" class="clock">--:--</div><div class="clock-caption">LOCAL TIME <span class="live-dot">● LIVE</span></div><div id="nextPrayer" class="muted">جارٍ تحميل مواقيت الصلاة…</div></div>
-  <div class="weather"><div class="weather-topline">WEATHER MODULE</div><div class="weather-reading"><div id="weatherIcon" class="sun">☀</div><div id="temp" class="temp">--°</div></div><div id="weatherDesc" class="muted">جارٍ تحميل الطقس…</div></div>
+<section class="hero panel">
+  <div><div class="panel-kicker">SYSTEM / LIVE MONITOR</div><div id="today" class="muted"></div><div id="clock" class="clock">--:--:--</div><div class="clock-caption">LOCAL TIME <span class="live-dot">● LIVE</span></div><div id="nextPrayer" class="muted">جارٍ تجهيز مواقيت الصلاة…</div></div>
+  <div class="weather"><div class="weather-topline">WEATHER MODULE</div><div class="weather-reading"><div id="weatherIcon" class="sun">☀</div><div id="temp" class="temp">--°</div></div><div id="weatherDesc" class="muted">الطقس ينتظر تحديد الموقع</div></div>
 </section>
-<section class="panel">
-  <div class="section-head"><div><div class="eyebrow">SCHEDULE / DAILY CYCLE</div><h2>مواقيت الصلاة</h2></div><span class="hijri-chip" id="hijri"></span></div>
-  <div id="prayers" class="prayers"><div class="muted">حدد موقعك لعرض المواقيت</div></div>
-</section>
-<section class="panel">
-  <div class="section-head"><div><div class="eyebrow">INTELLIGENCE / NEWS FEED</div><h2>مركز الأخبار</h2></div><button id="refreshNews" class="small">↻ تحديث</button></div>
-  <nav class="tabs">
-    <button class="tab active" data-feed="local">منطقتي</button>
-    <button class="tab" data-feed="lebanon">لبنان</button>
-    <button class="tab" data-feed="world">العالم</button>
-  </nav>
-  <div id="news" class="news-list"><p class="muted">حدد موقعك ثم اختر قسم الأخبار.</p></div>
-  <p class="note">تُعرض الأخبار من مصادرها الأصلية. تحقق من الخبر عبر المصدر قبل تداوله.</p>
-</section>
-<section class="panel">
-  <div class="section-head"><div><div class="eyebrow">DISPLAY / CUSTOMIZATION</div><h2>خلفية لوحة التحكم</h2></div><label class="small upload">＋ اختيار صورة<input id="wallpaper" type="file" accept="image/*" hidden></label></div>
-  <div class="settings-row"><span class="muted">استخدم صورة من هاتفك أو الكمبيوتر كخلفية.</span><button id="clearWallpaper" class="small">إزالة</button></div>
-</section>
-<section class="panel">
-  <div class="eyebrow">SYSTEM MODULES</div><h2>وحدات إضافية</h2><div class="extras"><div>🧭 اتجاه القبلة <small>قريباً</small></div><div>📿 الأذكار <small>قريباً</small></div><div>🗓️ التقويم الهجري <small>قريباً</small></div></div>
-</section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">SCHEDULE / DAILY CYCLE</div><h2 data-i18n="prayers">مواقيت الصلاة</h2></div><span class="hijri-chip" id="hijri"></span></div><div id="prayers" class="prayers"><div class="muted">حدد موقعك لعرض المواقيت</div></div></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">INTELLIGENCE / NEWS FEED</div><h2 data-i18n="news">مركز الأخبار</h2></div><button id="refreshNews" class="small">↻ تحديث</button></div><nav class="tabs"><button class="tab active" data-feed="local">منطقتي</button><button class="tab" data-feed="lebanon">لبنان</button><button class="tab" data-feed="world">العالم</button></nav><div id="news" class="news-list"><p class="muted">الأخبار تظهر بعد تحديد الموقع والاتصال بالإنترنت.</p></div></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">ALERT / NOTIFICATION</div><h2>تنبيهات الصلاة</h2></div><span id="alertStatus" class="hijri-chip">غير مفعّلة بعد</span></div><p class="muted">سيطلب التطبيق أذونات الإشعارات والمنبّهات عند إعداد التنبيه على Android.</p><button id="enableAlerts" class="small">تفعيل تنبيهات الصلاة</button><p class="note">تختلف موثوقية التنبيه بحسب أذونات الجهاز وإعدادات البطارية. لا يمكن ضمان وصوله 100% على كل الأجهزة.</p></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">DISPLAY / CUSTOMIZATION</div><h2>خلفية لوحة التحكم</h2></div><label class="small upload">＋ اختيار صورة<input id="wallpaper" type="file" accept="image/*" hidden></label></div><div class="settings-row"><span class="muted">استخدم صورة من جهازك كخلفية.</span><button id="clearWallpaper" class="small">إزالة</button></div></section>
 </main>
-<footer><span class="footer-mark">◈</span> SALATI CONTROL SYSTEM <span>·</span> صلاتي والطقس</footer>
-<script src="app.js"></script>
+<footer>◈ SALATI CONTROL SYSTEM · ANDROID + WINDOWS</footer>
+<script type="module" src="/src/main.js"></script>
 </body></html>

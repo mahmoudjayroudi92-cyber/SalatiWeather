@@ -1,0 +1,50 @@
+{
+  "name": "salati-control",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SALATI CONTROL - Android and Windows",
+  "scripts": {
+    "web": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "android:add": "cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "windows": "npm run build && electron .",
+    "windows:dist": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/geolocation": "^7.1.5",
+    "@capacitor/local-notifications": "^7.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.3.5"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.salat.control",
+    "productName": "SALATI CONTROL",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
