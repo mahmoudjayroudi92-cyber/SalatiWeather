@@ -10,7 +10,7 @@
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
     "windows": "npm run build && electron .",
-    "windows:dist": "npm run build && electron-builder --win"
+    "windows:dist": "npm run build && electron-builder --win --pulish never"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
