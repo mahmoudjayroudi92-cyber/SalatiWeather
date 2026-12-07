@@ -1,0 +1,59 @@
+
+/* SALATI CONTROL — compact floating Windows widget */
+body.widget-mode {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-attachment: scroll;
+}
+body.widget-mode:before { position: absolute; }
+body.widget-mode .top {
+  width: 100%;
+  padding: 12px 14px 10px;
+  gap: 8px;
+  -webkit-app-region: drag;
+}
+body.widget-mode .top .toolbar,
+body.widget-mode .top button,
+body.widget-mode .top select,
+body.widget-mode .top input,
+body.widget-mode .top label {
+  -webkit-app-region: no-drag;
+}
+body.widget-mode .brand { font-size: 18px; }
+body.widget-mode .brand-sub { font-size: 8px; margin-right: 30px; }
+body.widget-mode main {
+  width: calc(100% - 18px);
+}
+body.widget-mode .panel {
+  margin: 9px 0;
+  padding: 13px;
+  box-shadow: 0 8px 20px #0007;
+}
+body.widget-mode .hero {
+  grid-template-columns: 1fr;
+  min-height: 0;
+  gap: 12px;
+  padding-top: 17px;
+}
+body.widget-mode .clock {
+  font-size: clamp(38px, 12vw, 54px);
+  text-align: center;
+}
+body.widget-mode .clock-caption,
+body.widget-mode #today,
+body.widget-mode #nextPrayer { text-align: center; }
+body.widget-mode .weather {
+  border-right: 0;
+  border-top: 1px solid #ffffff1c;
+  padding: 10px 0 0;
+  min-width: 0;
+}
+body.widget-mode .temp { font-size: 36px; }
+body.widget-mode .prayers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+body.widget-mode .prayer { padding: 9px 4px; }
+body.widget-mode .prayer strong { font-size: 14px; }
+body.widget-mode .prayer span { font-size: 11px; }
+body.widget-mode main > section:nth-of-type(3),
+body.widget-mode main > section:nth-of-type(5),
+body.widget-mode footer { display: none; }
+body.widget-mode .top .brand { -webkit-app-region: drag; }
