@@ -85,3 +85,6 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelect
 $("refreshNews").onclick=loadNews;
 $("wallpaper").onchange=e=>{const f=e.target.files?.[0];if(!f)return;const u=URL.createObjectURL(f);document.body.style.backgroundImage=`linear-gradient(#071c2588,#071c25aa),url("${u}")`;};
 $("clearWallpaper").onclick=()=>document.body.style.backgroundImage="";
+if (new URLSearchParams(window.location.search).has("widget")) {
+  document.body.classList.add("widget-mode");
+}
