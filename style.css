@@ -13,3 +13,42 @@ h2{font-size:18px;margin:0 0 12px;font-weight:800}.section-head{display:flex;jus
 .tabs{display:flex;gap:7px;margin:8px 0 14px;flex-wrap:wrap}.tab{background:#22272b;color:#aeb6ba;border:1px solid #3b4247;border-radius:3px;padding:8px 18px;font:inherit;font-size:12px;cursor:pointer}.tab.active{background:#ff762e18;color:#ff9b69;border-color:var(--orange)}.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.story{display:block;text-decoration:none;color:inherit;padding:13px 14px;border-radius:3px;background:linear-gradient(120deg,#252a2e,#1b1f22);border:1px solid #3a4146}.story b{display:block;font-size:13px;line-height:1.8}.story small{display:block;color:#929ba0;margin-top:7px;font-size:10px}
 .note{font-size:11px;color:#879197;margin:14px 0 0}.upload{cursor:pointer}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:10px}footer{text-align:center;color:#737c81;padding:20px 0 30px;font:10px var(--mono);letter-spacing:1.4px}
 @media(max-width:680px){.top{align-items:flex-start}.brand{font-size:19px}.hero{grid-template-columns:1fr;gap:22px}.weather{border-right:0;border-top:1px solid #ffffff1c;padding:15px 0 0;display:grid;grid-template-columns:1fr auto;text-align:right}.weather-topline,.weather .muted{grid-column:1/-1}.clock{font-size:52px}.prayers{grid-template-columns:repeat(3,1fr)}.news-list{grid-template-columns:1fr}.panel{padding:16px}.settings-row{align-items:flex-start;flex-direction:column}}
+
+/* Desktop Widget Mode */
+body.widget-mode {
+  min-width: 320px;
+  background: #101214;
+  overflow-x: hidden;
+}
+
+body.widget-mode .top,
+body.widget-mode main,
+body.widget-mode footer {
+  width: calc(100% - 20px);
+  max-width: none;
+  margin: 10px auto;
+}
+
+body.widget-mode .top {
+  padding: 8px 10px;
+}
+
+body.widget-mode .hero,
+body.widget-mode .panel,
+body.widget-mode .weather {
+  min-height: 0;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+body.widget-mode .prayers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+body.widget-mode .tabs,
+body.widget-mode .note,
+body.widget-mode .upload,
+body.widget-mode .settings-row {
+  display: none !important;
+}
