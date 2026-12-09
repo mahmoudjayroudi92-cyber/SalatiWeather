@@ -28,7 +28,7 @@ jobs:
         with:
           name: SALATI-CONTROL-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
- windows:
+  windows:
     runs-on: windows-latest
     permissions:
       contents: write
