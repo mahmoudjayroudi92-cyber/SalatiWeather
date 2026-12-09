@@ -31,18 +31,18 @@ function showWidget() {
     widgetWindow = new BrowserWindow({
       width: 390, height: 490, minWidth: 320, minHeight: 390,
       backgroundColor: "#101214", title: "SALATI CONTROL Widget",
-      alwaysOnTop: true, skipTaskbar: true, resizable: true,
-      autoHideMenuBar: true,
+      frame: false, alwaysOnTop: false, skipTaskbar: true, resizable: true,
+      movable: true, autoHideMenuBar: true,
       webPreferences: { contextIsolation: true, nodeIntegration: false }
     });
     widgetWindow.loadFile(page, { query: { widget: "1" } });
-    widgetWindow.setAlwaysOnTop(true, "floating");
+    // Keep the widget on the normal desktop window layer: other apps cover it.
+    // It is deliberately NOT always-on-top.
     widgetWindow.setVisibleOnAllWorkspaces(true);
     widgetWindow.on("close", event => { if (!quitting) { event.preventDefault(); widgetWindow.hide(); } });
     widgetWindow.on("closed", () => { widgetWindow = null; });
   }
-  widgetWindow.show();
-  widgetWindow.setAlwaysOnTop(true, "floating");
+  widgetWindow.showInactive();
 }
 function makeTray() {
   const icon = nativeImage.createFromDataURL("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAFElEQVR4nGP8z8Dwn4EIwESMolGFgQEAHh4CAfN7X1sAAAAASUVORK5CYII=");
