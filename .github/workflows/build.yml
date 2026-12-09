@@ -2,6 +2,8 @@ name: Build SALATI CONTROL
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   android:
@@ -28,12 +30,9 @@ jobs:
         with:
           name: SALATI-CONTROL-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
   windows:
     runs-on: windows-latest
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
