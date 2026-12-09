@@ -1,10 +1,8 @@
 name: Build SALATI CONTROL
-
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
-
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -30,7 +28,6 @@ jobs:
         with:
           name: SALATI-CONTROL-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
   windows:
     runs-on: windows-latest
     steps:
