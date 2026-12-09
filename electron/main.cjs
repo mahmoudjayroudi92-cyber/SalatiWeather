@@ -1,10 +1,62 @@
-const { app, BrowserWindow, Tray, Menu, Notification, nativeImage } = require("electron");
+const { app, BrowserWindow, Tray, Menu, nativeImage } = require("electron");
 const path = require("path");
-let win, tray;
-function createWindow(){
- win=new BrowserWindow({width:1280,height:850,minWidth:800,minHeight:600,backgroundColor:"#101214",title:"SALATI CONTROL",webPreferences:{contextIsolation:true,nodeIntegration:false}});
- win.loadFile(path.join(__dirname,"../dist/index.html"));
- win.on("close",e=>{if(process.platform==="win32" && tray){e.preventDefault();win.hide();}});
+
+let mainWindow = null;
+let widgetWindow = null;
+let tray = null;
+let quitting = false;
+const page = path.join(__dirname, "..", "dist", "index.html");
+
+function showMain() {
+  if (!mainWindow || mainWindow.isDestroyed()) createMain();
+  mainWindow.show();
+  mainWindow.focus();
 }
-app.whenReady().then(()=>{createWindow();tray=new Tray(nativeImage.createEmpty());tray.setToolTip("SALATI CONTROL");tray.setContextMenu(Menu.buildFromTemplate([{label:"فتح SALATI CONTROL",click:()=>win.show()},{label:"خروج",click:()=>{tray.destroy();app.quit();}}]));});
-app.on("window-all-closed",()=>{if(process.platform!=="darwin")app.quit();});
+function createMain() {
+  mainWindow = new BrowserWindow({
+    width: 1280, height: 850, minWidth: 800, minHeight: 600,
+    backgroundColor: "#101214", title: "SALATI CONTROL",
+    autoHideMenuBar: true,
+    webPreferences: { contextIsolation: true, nodeIntegration: false }
+  });
+  mainWindow.loadFile(page);
+  mainWindow.on("minimize", () => { if (!quitting) showWidget(); });
+  mainWindow.on("close", event => {
+    if (!quitting) { event.preventDefault(); mainWindow.hide(); showWidget(); }
+  });
+  mainWindow.on("closed", () => { mainWindow = null; });
+}
+function showWidget() {
+  if (!widgetWindow || widgetWindow.isDestroyed()) {
+    widgetWindow = new BrowserWindow({
+      width: 390, height: 490, minWidth: 320, minHeight: 390,
+      backgroundColor: "#101214", title: "SALATI CONTROL Widget",
+      alwaysOnTop: true, skipTaskbar: true, resizable: true,
+      autoHideMenuBar: true,
+      webPreferences: { contextIsolation: true, nodeIntegration: false }
+    });
+    widgetWindow.loadFile(page, { query: { widget: "1" } });
+    widgetWindow.setAlwaysOnTop(true, "floating");
+    widgetWindow.setVisibleOnAllWorkspaces(true);
+    widgetWindow.on("close", event => { if (!quitting) { event.preventDefault(); widgetWindow.hide(); } });
+    widgetWindow.on("closed", () => { widgetWindow = null; });
+  }
+  widgetWindow.show();
+  widgetWindow.setAlwaysOnTop(true, "floating");
+}
+function makeTray() {
+  const icon = nativeImage.createFromDataURL("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAFElEQVR4nGP8z8Dwn4EIwESMolGFgQEAHh4CAfN7X1sAAAAASUVORK5CYII=");
+  tray = new Tray(icon);
+  tray.setToolTip("SALATI CONTROL");
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: "فتح التطبيق", click: showMain },
+    { label: "إظهار الويدجت", click: showWidget },
+    { label: "إخفاء الويدجت", click: () => widgetWindow && widgetWindow.hide() },
+    { type: "separator" },
+    { label: "خروج", click: () => { quitting = true; app.quit(); } }
+  ]));
+  tray.on("double-click", showMain);
+}
+app.whenReady().then(() => { createMain(); makeTray(); });
+app.on("before-quit", () => { quitting = true; });
+app.on("activate", showMain);
