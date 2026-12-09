@@ -121,3 +121,6 @@ body.widget-clock .today{text-align:center}
 body.widget-weather .weather-widget{justify-content:center}
 body.widget-weather .temp{font-size:clamp(52px,16vw,82px)}
 .custom-grid input,.custom-grid select{accent-color:var(--orange)}
+
+#clockWidget{--widget-base:var(--clock-panel-base,#17191c);background-color:var(--widget-base)}
+#weatherWidget{--widget-base:var(--weather-panel-base,#17191c);background-color:var(--widget-base)}
