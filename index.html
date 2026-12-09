@@ -2,44 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111315"><meta name="description" content="SALATI CONTROL - الصلاة والطقس والأخبار">
-<link rel="stylesheet" href="/style.css">
+<meta name="theme-color" content="#111315"><meta name="description" content="SALATI CONTROL - الساعة والطقس والصلاة والأخبار">
+<link rel="stylesheet" href="./style.css">
 <title>SALATI CONTROL</title>
 </head>
 <body>
 <header class="top">
-  <div><div class="brand">مركز صلاتي</div><div class="brand-sub">SALATI CONTROL / PRAYER & WEATHER</div><div id="place" class="muted">📍 اختر مدينتك يدوياً</div></div>
-  <div class="toolbar">
-    <select id="language" class="small" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
-  </div>
+  <div><div class="brand">مركز صلاتي</div><div class="brand-sub">SALATI CONTROL / PERSONAL CONTROL CENTER</div><div id="place" class="muted">📍 اختر مدينتك يدوياً</div></div>
+  <div class="toolbar"><select id="language" class="small" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
 </header>
 <main>
 <section class="panel city-panel">
   <div class="section-head"><div><div class="eyebrow">LOCATION / MANUAL SETUP</div><h2>الموقع اليدوي</h2></div></div>
   <div class="city-controls"><input id="cityInput" class="text-field" value="طرابلس" placeholder="اكتب اسم المدينة، مثلاً طرابلس أو بيروت"><button id="setCity" class="small">اعتماد الموقع</button></div>
-  <p class="note">لن نستخدم GPS. اكتب اسم المدينة واختر اعتماد الموقع لتحديث الطقس ومواقيت الصلاة والأخبار.</p>
+  <p class="note">الموقع يدوي بالكامل؛ لا نستخدم GPS. اختر المدينة لتحديث الطقس ومواقيت الصلاة وأخبار منطقتك.</p>
 </section>
-<section class="hero panel">
-  <div><div class="panel-kicker">SYSTEM / LIVE MONITOR</div><div id="today" class="muted"></div><div id="clock" class="clock">--:--:--</div><div class="clock-caption">LOCAL TIME <span class="live-dot">● LIVE</span></div><div id="nextPrayer" class="muted">أدخل مدينتك لتجهيز مواقيت الصلاة</div></div>
-  <div class="weather"><div class="weather-topline">WEATHER MODULE</div><div class="weather-reading"><div id="weatherIcon" class="sun">☀</div><div id="temp" class="temp">--°</div></div><div id="weatherDesc" class="muted">الطقس ينتظر اختيار المدينة</div></div>
+<section class="panel clock-widget" id="clockWidget">
+  <div class="section-head"><div><div class="eyebrow">TIME / DIGITAL CLOCK</div><h2>الساعة</h2></div><span class="hijri-chip">CLOCK WIDGET</span></div>
+  <div id="today" class="muted"></div><div id="clock" class="clock">--:--:--</div><div class="clock-caption">LOCAL TIME <span class="live-dot">● LIVE</span></div>
 </section>
-<section class="panel"><div class="section-head"><div><div class="eyebrow">SCHEDULE / DAILY CYCLE</div><h2 data-i18n="prayers">مواقيت الصلاة</h2></div><span class="hijri-chip" id="hijri"></span></div><div id="prayers" class="prayers"><div class="muted">اختر المدينة لعرض المواقيت</div></div></section>
-<section class="panel"><div class="section-head"><div><div class="eyebrow">INTELLIGENCE / NEWS FEED</div><h2 data-i18n="news">مركز الأخبار</h2></div><button id="refreshNews" class="small">↻ تحديث</button></div><nav class="tabs"><button class="tab active" data-feed="local">منطقتي</button><button class="tab" data-feed="lebanon">لبنان</button><button class="tab" data-feed="world">العالم</button></nav><div id="news" class="news-list"><p class="muted">الأخبار تظهر بعد اعتماد المدينة والاتصال بالإنترنت.</p></div></section>
-<section class="panel"><div class="section-head"><div><div class="eyebrow">ALERT / NOTIFICATION</div><h2>تنبيهات الصلاة</h2></div><span id="alertStatus" class="hijri-chip">غير مفعّلة بعد</span></div><p class="muted">سيطلب التطبيق أذونات الإشعارات والمنبّهات عند إعداد التنبيه على Android.</p><button id="enableAlerts" class="small">تفعيل تنبيهات الصلاة</button><p class="note">تختلف موثوقية التنبيه بحسب أذونات الجهاز وإعدادات البطارية. لا يمكن ضمان وصوله 100% على كل الأجهزة.</p></section>
-<section class="panel customization-panel"><div class="section-head"><div><div class="eyebrow">DISPLAY / FULL CONTROL</div><h2>تخصيص الساعة والويدجت</h2></div></div>
+<section class="panel weather-widget" id="weatherWidget">
+  <div class="section-head"><div><div class="eyebrow">LIVE / WEATHER MONITOR</div><h2>الطقس</h2></div><span class="hijri-chip">WEATHER WIDGET</span></div>
+  <div class="weather-reading"><div id="weatherIcon" class="sun">☀</div><div id="temp" class="temp">--°</div></div>
+  <div id="weatherDesc" class="muted">الطقس ينتظر اختيار المدينة</div>
+</section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">SCHEDULE / DAILY CYCLE</div><h2 data-i18n="prayers">مواقيت الصلاة</h2></div><span class="hijri-chip" id="hijri"></span></div><div id="nextPrayer" class="muted">اعتمد المدينة لعرض مواقيت الصلاة</div><div id="prayers" class="prayers"><div class="muted">اختر المدينة لعرض المواقيت</div></div></section>
+<section class="panel news-panel"><div class="section-head"><div><div class="eyebrow">INTELLIGENCE / NEWS FEED</div><h2 data-i18n="news">مركز الأخبار</h2></div><button id="refreshNews" class="small">↻ تحديث</button></div><nav class="tabs"><button class="tab active" data-feed="local">منطقتي</button><button class="tab" data-feed="lebanon">لبنان</button><button class="tab" data-feed="world">العالم</button></nav><div id="news" class="news-list"><p class="muted">الأخبار تظهر بعد اعتماد المدينة والاتصال بالإنترنت.</p></div></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">ALERT / NOTIFICATION</div><h2>تنبيهات الصلاة</h2></div><span id="alertStatus" class="hijri-chip">غير مفعّلة بعد</span></div><p class="muted">فعّل الإشعارات وامنح التطبيق الأذونات المطلوبة على هاتف Android.</p><button id="enableAlerts" class="small">تفعيل تنبيهات الصلاة</button><p class="note">تختلف موثوقية التنبيه بحسب أذونات الجهاز وإعدادات البطارية؛ لا يمكن ضمان وصوله 100% على كل الأجهزة.</p></section>
+<section class="panel customization-panel"><div class="section-head"><div><div class="eyebrow">DISPLAY / FULL CONTROL</div><h2>مركز التحكم بالمظهر</h2></div></div>
   <div class="custom-grid">
-    <label>لون الويدجت <input id="accentColor" type="color" value="#ff762e"></label>
-    <label>لون الخلفية <input id="panelColor" type="color" value="#17191c"></label>
+    <label>اللون الرئيسي <input id="accentColor" type="color" value="#ff762e"></label>
+    <label>لون خلفية الويدجت <input id="panelColor" type="color" value="#17191c"></label>
     <label>لون الساعة <input id="clockColor" type="color" value="#f4f4f1"></label>
-    <label>حجم الساعة <input id="clockSize" type="range" min="32" max="88" value="64"></label>
-    <label>شفافية الخلفية <input id="panelOpacity" type="range" min="50" max="100" value="92"></label>
+    <label>حجم الساعة <input id="clockSize" type="range" min="32" max="100" value="64"></label>
+    <label>شفافية الويدجت <input id="panelOpacity" type="range" min="35" max="100" value="92"></label>
     <label>شكل الأرقام <select id="clockFont" class="small"><option value="digital">رقمي مستقبلي</option><option value="clean">واضح وبسيط</option><option value="bold">عريض</option></select></label>
+    <label>نوع الخلفية <select id="backgroundMode" class="small"><option value="default">افتراضية</option><option value="image">صورتي</option><option value="3d">ثلاثية الأبعاد</option></select></label>
   </div>
   <div class="section-head wallpaper-head"><h2>خلفية من صورك</h2><label class="small upload">＋ اختيار صورة<input id="wallpaper" type="file" accept="image/*" hidden></label></div>
-  <div class="settings-row"><span class="muted">اختر صورة من جهازك أو أزل الخلفية الحالية.</span><button id="clearWallpaper" class="small">إزالة الخلفية</button></div>
+  <div class="settings-row"><span class="muted">يمكنك اختيار صورة من جهازك أو خلفية ثلاثية الأبعاد متحركة.</span><button id="clearWallpaper" class="small">إزالة الصورة</button></div>
   <button id="resetDesign" class="small reset-design">إعادة التصميم الافتراضي</button>
 </section>
 </main>
 <footer>◈ SALATI CONTROL SYSTEM · ANDROID + WINDOWS</footer>
-<script type="module" src="/src/main.js"></script>
+<script type="module" src="./src/main.js"></script>
 </body></html>
