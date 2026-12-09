@@ -99,3 +99,25 @@ body.widget-mode .city-panel,
 body.widget-mode .customization-panel { display:none!important; }
 body.widget-mode .top { -webkit-app-region:drag; }
 body.widget-mode .top .toolbar { -webkit-app-region:no-drag; }
+
+/* Independent desktop clock and weather widgets */
+:root{--clock-size:64px;--panel-alpha:.92}
+.panel{background:linear-gradient(145deg,color-mix(in srgb,var(--panel-base,#17191c) calc(var(--panel-alpha)*100%),transparent),color-mix(in srgb,var(--panel-base,#17191c) calc(var(--panel-alpha)*100%),transparent));background-size:cover;background-position:center}
+.clock{font-size:var(--clock-size)}
+.clock-widget,.weather-widget{min-height:175px}
+.weather-widget{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.weather-widget .weather-reading{margin:12px 0}
+.three-d-bg{background:radial-gradient(circle at 20% 20%,#ff762e55,transparent 35%),radial-gradient(circle at 80% 80%,#1879a855,transparent 38%),linear-gradient(135deg,#090c13,#1d2634,#101214);background-size:200% 200%;animation:control3d 18s ease-in-out infinite}
+@keyframes control3d{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.widget-mode{min-width:280px;min-height:100vh;overflow:hidden;background:#101214}
+body.widget-mode .top,body.widget-mode footer,body.widget-mode main>section:not(.clock-widget):not(.weather-widget){display:none!important}
+body.widget-mode .top,body.widget-mode main{width:100%;margin:0}
+body.widget-mode .clock-widget,body.widget-mode .weather-widget{width:100%;height:100vh;min-height:0;margin:0;border-radius:8px;padding:15px;background-color:var(--panel-base,#17191c)}
+body.widget-clock .weather-widget,body.widget-weather .clock-widget{display:none!important}
+body.widget-clock .clock-widget{justify-content:center}
+body.widget-clock .clock-widget .section-head{margin-bottom:8px}
+body.widget-clock .clock{font-size:clamp(46px,14vw,var(--clock-size,76px));text-align:center}
+body.widget-clock .today{text-align:center}
+body.widget-weather .weather-widget{justify-content:center}
+body.widget-weather .temp{font-size:clamp(52px,16vw,82px)}
+.custom-grid input,.custom-grid select{accent-color:var(--orange)}
