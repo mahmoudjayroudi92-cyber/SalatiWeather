@@ -52,3 +52,29 @@ body.widget-mode .upload,
 body.widget-mode .settings-row {
   display: none !important;
 }
+
+
+/* Compact desktop widget layout */
+body.widget-mode { min-width:320px; min-height:100vh; overflow-x:hidden; background:#101214; }
+body.widget-mode .top, body.widget-mode main, body.widget-mode footer { width:calc(100% - 16px); max-width:none; margin:7px auto; }
+body.widget-mode .top { padding:7px 2px; gap:5px; }
+body.widget-mode .brand { font-size:16px; }
+body.widget-mode .brand:before { font-size:20px; }
+body.widget-mode .brand-sub { font-size:8px; margin-right:27px; }
+body.widget-mode .toolbar { gap:4px; }
+body.widget-mode .toolbar button { display:none; }
+body.widget-mode .toolbar select { padding:5px; }
+body.widget-mode .hero { grid-template-columns:1fr; gap:8px; min-height:0; padding:12px; margin:8px 0; }
+body.widget-mode .clock { font-size:48px; }
+body.widget-mode .weather { border-right:0; border-top:1px solid #ffffff1c; padding:8px 0 0; display:grid; grid-template-columns:1fr auto; text-align:right; }
+body.widget-mode .weather-topline, body.widget-mode .weather .muted { grid-column:1/-1; }
+body.widget-mode .weather-reading { justify-content:flex-start; }
+body.widget-mode .temp { font-size:32px; }
+body.widget-mode main > section:nth-child(n+3), body.widget-mode footer { display:none!important; }
+body.widget-mode main > section:nth-child(2) { padding:10px; margin:8px 0; }
+body.widget-mode .section-head { margin-bottom:7px; }
+body.widget-mode h2 { font-size:15px; margin-bottom:5px; }
+body.widget-mode .prayers { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+body.widget-mode .prayer { padding:8px 3px; }
+body.widget-mode .prayer span { font-size:10px; }
+body.widget-mode .prayer strong { font-size:14px; margin-top:3px; }
