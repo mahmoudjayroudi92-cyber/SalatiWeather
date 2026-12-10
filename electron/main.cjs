@@ -2,6 +2,7 @@ const { app, BrowserWindow, Tray, Menu, nativeImage, ipcMain } = require("electr
 const path = require("path");
 
 let mainWindow = null, clockWindow = null, weatherWindow = null, tray = null, quitting = false;
+let clockVisible = true, weatherVisible = true;
 const page = path.join(__dirname, "..", "dist", "index.html");
 
 function showMain() {
@@ -34,10 +35,14 @@ function createWidget(kind) {
   return win;
 }
 function showWidgets() {
-  if (!clockWindow || clockWindow.isDestroyed()) clockWindow = createWidget("clock");
-  if (!weatherWindow || weatherWindow.isDestroyed()) weatherWindow = createWidget("weather");
-  clockWindow.showInactive();
-  weatherWindow.showInactive();
+  if (clockVisible) {
+    if (!clockWindow || clockWindow.isDestroyed()) clockWindow = createWidget("clock");
+    clockWindow.showInactive();
+  }
+  if (weatherVisible) {
+    if (!weatherWindow || weatherWindow.isDestroyed()) weatherWindow = createWidget("weather");
+    weatherWindow.showInactive();
+  }
 }
 function hideWidgets() {
   if (clockWindow && !clockWindow.isDestroyed()) clockWindow.hide();
@@ -58,6 +63,8 @@ function makeTray() {
 }
 ipcMain.handle("salati:widget-visible", (_event, kind, visible) => {
   if (kind !== "clock" && kind !== "weather") return false;
+  if (kind === "clock") clockVisible = Boolean(visible);
+  else weatherVisible = Boolean(visible);
   let win = kind === "clock" ? clockWindow : weatherWindow;
   if (visible) {
     if (!win || win.isDestroyed()) {
