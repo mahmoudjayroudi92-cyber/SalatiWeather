@@ -40,6 +40,7 @@ for (const [id,kind] of widgetSwitches) {
   const control=$(id);
   const saved=localStorage.getItem("salati-widget-"+kind);
   if(saved!==null) control.checked=saved==="true";
+  if(saved==="false" && window.salatiDesktop?.setWidgetVisible) window.salatiDesktop.setWidgetVisible(kind,false);
   control.addEventListener("change",async()=>{
     localStorage.setItem("salati-widget-"+kind,String(control.checked));
     if(window.salatiDesktop?.setWidgetVisible) await window.salatiDesktop.setWidgetVisible(kind,control.checked);
