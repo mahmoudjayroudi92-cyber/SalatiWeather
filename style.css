@@ -153,3 +153,21 @@ body.widget-weather #weatherWidget {
 }
 body.widget-clock #clockWidget .clock-caption { text-align: center; }
 body.widget-weather #weatherWidget .weather-reading { gap: 18px; }
+
+
+/* Frameless Windows widgets: make the visible widget surface draggable. */
+body.widget-mode .clock-widget,
+body.widget-mode .weather-widget,
+body.widget-mode #clockWidget,
+body.widget-mode #weatherWidget {
+  -webkit-app-region: drag;
+  user-select: none;
+  cursor: move;
+}
+body.widget-mode button,
+body.widget-mode input,
+body.widget-mode select,
+body.widget-mode a,
+body.widget-mode [role="button"] {
+  -webkit-app-region: no-drag;
+}
