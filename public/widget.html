@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SALATI CONTROL Widget</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:#f5f5f2;font-family:Arial,"Segoe UI",sans-serif}
+body{background:transparent}
+.card{width:100%;height:100%;min-height:100%;padding:16px 18px;border:1px solid #ff762e88;border-radius:12px;background:linear-gradient(145deg,#20262df2,#101419f5);box-shadow:0 10px 28px #0008,inset 0 1px #ffffff18;display:flex;flex-direction:column;justify-content:center;gap:8px;-webkit-app-region:drag;user-select:none}
+.kicker{font:10px "Segoe UI",sans-serif;letter-spacing:2px;color:#ff9258;direction:ltr;text-align:left}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{font-size:15px;margin:0;font-weight:700}
+.tag{font-size:9px;color:#ffad82;border:1px solid #ff762e66;padding:5px 7px;border-radius:4px}
+#clock{font-size:clamp(38px,13vw,68px);font-weight:700;letter-spacing:2px;direction:ltr;text-align:center;text-shadow:0 3px #454545,0 0 18px #ff762e44;white-space:nowrap}
+#today{font-size:11px;color:#aeb8c0;text-align:center}
+.caption{font-size:9px;letter-spacing:2px;color:#a5afb7;text-align:center;direction:ltr}
+#weatherLine{display:flex;align-items:center;justify-content:center;gap:14px;direction:ltr}
+#icon{font-size:42px}#temp{font-size:clamp(42px,14vw,66px);font-weight:700}
+#desc{text-align:center;color:#c2cbd0;font-size:11px}
+#place{text-align:center;color:#ffad82;font-size:10px}
+.error{color:#ffb28d}
+</style></head>
+<body><main class="card">
+<div class="head"><span class="tag" id="tag">SALATI CONTROL</span><span class="kicker" id="kicker">LIVE MONITOR</span></div>
+<div id="title" style="font-size:15px;font-weight:bold;text-align:center">الساعة</div>
+<div id="today"></div><div id="clock">--:--:--</div><div class="caption" id="caption">LOCAL TIME • LIVE</div>
+<div id="weatherLine" hidden><span id="icon">☀</span><span id="temp">--°</span></div>
+<div id="desc" hidden>جارٍ تحميل الطقس…</div><div id="place" hidden></div>
+</main><script src="./widget.js"></script></body></html>
