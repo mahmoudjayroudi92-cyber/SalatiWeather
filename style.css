@@ -124,3 +124,32 @@ body.widget-weather .temp{font-size:clamp(52px,16vw,82px)}
 
 #clockWidget{--widget-base:var(--clock-panel-base,#17191c);background-color:var(--widget-base)}
 #weatherWidget{--widget-base:var(--weather-panel-base,#17191c);background-color:var(--widget-base)}
+
+
+/* Final widget rendering fixes: separate surfaces, saved opacity and 3D mode */
+#clockWidget,
+#weatherWidget {
+  border-color: color-mix(in srgb, var(--orange) 34%, #454b50);
+  box-shadow: 0 14px 38px #0008, inset 0 1px #ffffff12;
+  background: color-mix(in srgb, var(--clock-panel-base, #17191c) calc(var(--panel-alpha, .92) * 100%), transparent);
+}
+#weatherWidget {
+  background: color-mix(in srgb, var(--weather-panel-base, #17191c) calc(var(--panel-alpha, .92) * 100%), transparent);
+}
+#clockWidget.three-d-bg,
+#weatherWidget.three-d-bg {
+  background: radial-gradient(circle at 18% 18%, #ff762e55, transparent 38%),
+              radial-gradient(circle at 82% 82%, #1684b955, transparent 40%),
+              linear-gradient(135deg, #090c13, #202b3b, #101214);
+  background-size: 200% 200%;
+  animation: control3d 18s ease-in-out infinite;
+}
+#clockWidget .section-head,
+#weatherWidget .section-head { width: 100%; }
+body.widget-clock #clockWidget,
+body.widget-weather #weatherWidget {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--orange) 40%, #454b50);
+}
+body.widget-clock #clockWidget .clock-caption { text-align: center; }
+body.widget-weather #weatherWidget .weather-reading { gap: 18px; }
