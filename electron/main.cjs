@@ -3,6 +3,7 @@ const path = require("path");
 
 let mainWindow = null, clockWindow = null, weatherWindow = null, tray = null, quitting = false;
 const page = path.join(__dirname, "..", "dist", "index.html");
+const widgetPage = path.join(__dirname, "..", "dist", "widget.html");
 
 function showMain() {
   if (!mainWindow || mainWindow.isDestroyed()) createMain();
@@ -29,7 +30,7 @@ function createWidget(kind) {
     autoHideMenuBar:true,
     webPreferences:{ contextIsolation:true, nodeIntegration:false, backgroundThrottling:false } });
   // Widgets remain below normal application windows.
-  win.loadFile(page, { query:{ widget:kind } });
+  win.loadFile(widgetPage, { query:{ widget:kind } });
   win.on("close", event => { if (!quitting) { event.preventDefault(); win.hide(); } });
   return win;
 }
