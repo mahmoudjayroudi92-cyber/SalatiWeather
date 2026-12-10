@@ -24,9 +24,9 @@ function createMain() {
 function createWidget(kind) {
   const isClock = kind === "clock";
   const win = new BrowserWindow({ width:isClock?410:360, height:isClock?205:235,
-    minWidth:290, minHeight:150, backgroundColor:"#101214",
+    minWidth:290, minHeight:150, transparent:true, backgroundColor:"#00000000", hasShadow:false,
     title:isClock?"SALATI CONTROL — الساعة":"SALATI CONTROL — الطقس",
-    frame:false, alwaysOnTop:false, skipTaskbar:true, resizable:true, movable:true,
+    frame:false, transparent:true, alwaysOnTop:false, skipTaskbar:true, resizable:true, movable:true,
     autoHideMenuBar:true,
     webPreferences:{ contextIsolation:true, nodeIntegration:false, backgroundThrottling:false } });
   // Widgets remain below normal application windows.
