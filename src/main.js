@@ -34,3 +34,21 @@ const params=new URLSearchParams(location.search),widget=params.get("widget");if
 setCityByName(localStorage.getItem("salati-city")||"طرابلس");
 setInterval(()=>{if(coords){loadWeather();loadPrayers();}},30*60*1000);
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+const widgetSwitches = [["showClockWidget","clock"],["showWeatherWidget","weather"]];
+for (const [id,kind] of widgetSwitches) {
+  const control=$(id);
+  const saved=localStorage.getItem("salati-widget-"+kind);
+  if(saved!==null) control.checked=saved==="true";
+  control.addEventListener("change",async()=>{
+    localStorage.setItem("salati-widget-"+kind,String(control.checked));
+    if(window.salatiDesktop?.setWidgetVisible) await window.salatiDesktop.setWidgetVisible(kind,control.checked);
+    else document.getElementById(kind==="clock"?"clockWidget":"weatherWidget").hidden=!control.checked;
+  });
+}
+$("showAllWidgets").onclick=async()=>{
+  for(const [id,kind] of widgetSwitches){
+    $(id).checked=true;localStorage.setItem("salati-widget-"+kind,"true");
+    if(window.salatiDesktop?.setWidgetVisible) await window.salatiDesktop.setWidgetVisible(kind,true);
+  }
+};
