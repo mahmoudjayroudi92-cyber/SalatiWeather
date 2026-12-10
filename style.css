@@ -171,3 +171,5 @@ body.widget-mode a,
 body.widget-mode [role="button"] {
   -webkit-app-region: no-drag;
 }
+
+.widget-switches{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.widget-switches label{display:flex;align-items:center;gap:9px;padding:12px 16px;background:#11151888;border:1px solid #ffffff22;color:#e6e9ea;border-radius:4px;font-size:13px;cursor:pointer}.widget-switches input{width:18px;height:18px;accent-color:var(--orange)}.desktop-controls #showAllWidgets{margin-top:12px}
