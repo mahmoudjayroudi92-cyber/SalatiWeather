@@ -173,3 +173,41 @@ body.widget-mode [role="button"] {
 }
 
 .widget-switches{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.widget-switches label{display:flex;align-items:center;gap:9px;padding:12px 16px;background:#11151888;border:1px solid #ffffff22;color:#e6e9ea;border-radius:4px;font-size:13px;cursor:pointer}.widget-switches input{width:18px;height:18px;accent-color:var(--orange)}.desktop-controls #showAllWidgets{margin-top:12px}
+
+
+/* Native transparent desktop widget surfaces */
+html:has(body.widget-mode),
+body.widget-mode {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.widget-mode:before { display:none !important; }
+body.widget-mode .clock-widget,
+body.widget-mode .weather-widget,
+body.widget-mode #clockWidget,
+body.widget-mode #weatherWidget {
+  background-color: rgba(12, 17, 24, var(--panel-alpha, .72)) !important;
+  background-image: none !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 137, 76, .55);
+  box-shadow: 0 8px 28px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.12);
+}
+body.widget-mode.three-d-bg .clock-widget,
+body.widget-mode.three-d-bg .weather-widget {
+  background-image:
+    radial-gradient(circle at 18% 18%, rgba(255,118,46,.30), transparent 42%),
+    radial-gradient(circle at 82% 82%, rgba(24,132,185,.28), transparent 44%),
+    linear-gradient(135deg, rgba(9,12,19,var(--panel-alpha,.72)), rgba(32,43,59,var(--panel-alpha,.72)), rgba(16,18,20,var(--panel-alpha,.72))) !important;
+  background-size: 200% 200%;
+  animation: control3d 18s ease-in-out infinite;
+}
+body.widget-mode .clock,
+body.widget-mode .temp,
+body.widget-mode h2,
+body.widget-mode .muted,
+body.widget-mode .eyebrow,
+body.widget-mode .clock-caption {
+  text-shadow: 0 2px 8px rgba(0,0,0,.85);
+}
